@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chatbot</title>
+
+</head>
+<body>
+<h2>Chatbot</h2>
+<div id="chat"></div>
+<input type="text" id="message" placeholder="Type your message..." />
+<button onclick="sendMessage()">Send</button>
+
+<script>
+async function sendMessage() {
+  const input = document.getElementById("message");
+  const message = input.value;
+  if (!message) return;
+
+  const chat = document.getElementById("chat");
+  chat.innerHTML += `<p class="user"><b>You:</b> ${message}</p>`;
+
+  const response = await fetch(`/chatbot?msg=${encodeURIComponent(message)}`);
+  const data = await response.json();
+  chat.innerHTML += `<p class="bot"><b>Bot:</b> ${data.reply}</p>`;
+
+  chat.scrollTop = chat.scrollHeight;
+  input.value = '';
+}
+</script>
+</body>
+</html>
